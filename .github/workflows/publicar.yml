@@ -1,0 +1,70 @@
+name: Publicar e sincronizar
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SITE: https://fullstack-advocate.hubstry.dev
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - name: Conferir se as páginas e os arquivos que elas usam existem
+        run: python3 infra/verificar.py
+
+  aws:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: publicar-aws
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DESTINO: s3://fullstack-advocate-landing/full-stack-advocate
+      DISTRIBUICAO: E1ZUFSO9PN5GJF
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6
+        with:
+          role-to-assume: arn:aws:iam::000185047928:role/github-fullstack-advocate
+          aws-region: us-east-2
+      - name: Enviar a pasta docs ao S3
+        run: aws s3 sync docs/ "$DESTINO/" --delete --exclude .nojekyll --cache-control "public, max-age=300"
+      - name: Limpar o cache do CloudFront
+        run: |
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUICAO" --paths '/*' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUICAO" --id "$id"
+      - name: Conferir no ar
+        run: |
+          for f in index.html tese.html; do
+            curl -fsS --retry 5 --retry-all-errors "$SITE/$f" | cmp - "docs/$f"
+          done
+
+  bitbucket:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency: espelhar-bitbucket
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Espelhar a main no Bitbucket
+        env:
+          TOKEN: ${{ secrets.BITBUCKET_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Falta o segredo BITBUCKET_TOKEN neste repositório."
+            exit 1
+          fi
+          # Sem --force: se alguém editar direto no Bitbucket, o envio para e avisa.
+          git push "https://x-token-auth:${TOKEN}@bitbucket.org/guilherme-machado-ceo/fullstack-advocate.git" HEAD:refs/heads/main

@@ -155,27 +155,30 @@ Três níveis de engajamento. Precificação em definição (BRL/EUR, sob consul
 
 ```
 fullstack-advocate/
-├── docs/               # Documentação técnica, arquitetural e landing page (GitHub Pages)
-├── src/                # Templates, pipelines e scripts de referência
-├── assets/             # Diagramas, paletas e materiais de apresentação
-├── README.md           # Este arquivo
-└── LICENSE             # MIT License
+├── docs/                    # O site publicado. É a única pasta que vai ao ar
+│   ├── index.html           # Página principal
+│   ├── tese.html            # Tese completa, em português e inglês
+│   └── assets/              # Fonte e logo
+├── infra/criar-acesso-aws.sh
+├── .github/workflows/publicar.yml
+├── assets/                  # Imagens de apresentação
+└── LICENSE
 ```
-
-*(Em evolução — v2.0 previsto para Q3/2026)*
 
 ---
 
-## Presença Omnichannel
+## Uma fonte, vários destinos
 
-O ecossistema Hubstry distribui seus ativos digitais por múltiplas plataformas e infraestruturas. Resiliência, redundância e diversificação por nicho.
+Este repositório no GitHub é a fonte da verdade. Cada mudança que entra na `main` segue sozinha para os outros provedores.
 
-| Plataforma | URL | Status |
+| Destino | Endereço | Como chega |
 |---|---|---|
-| **GitLab Pages** (instância principal) | [hubstry-group.gitlab.io/fullstack-advocate](https://hubstry-group.gitlab.io/fullstack-advocate) | Ativo |
-| **GitHub Pages** (instância geo) | [guilherme-machado-ceo.github.io/fullstack-advocate](https://guilherme-machado-ceo.github.io/fullstack-advocate) | Ativo |
-| **AWS S3** (arquivo legado) | `s3://fullstack-advocate-landing` | Legado |
-| **Bitbucket** | Em configuração | Pending |
+| **AWS** (S3 e CloudFront) | [fullstack-advocate.hubstry.dev](https://fullstack-advocate.hubstry.dev/) | `publicar.yml` |
+| **Bitbucket** (Atlassian) | [guilherme-machado-ceo/fullstack-advocate](https://bitbucket.org/guilherme-machado-ceo/fullstack-advocate) | `publicar.yml` |
+| **GitHub Pages** | [guilherme-machado-ceo.github.io/fullstack-advocate](https://guilherme-machado-ceo.github.io/fullstack-advocate/) | GitHub Pages, pasta `docs/` |
+| **Render** | [fullstack-advocate.onrender.com](https://fullstack-advocate.onrender.com/) | Render, pasta `docs/`, a cada commit na `main` |
+
+Edite sempre aqui. Um commit feito direto no Bitbucket interrompe o espelho, para que nada seja sobrescrito.
 
 ---
 
@@ -358,31 +361,9 @@ Three engagement levels. Pricing in definition (BRL/EUR, on request).
 
 ---
 
-## Repository Structure
+## One Source, Several Destinations
 
-```
-fullstack-advocate/
-├── docs/               # Technical, architectural documentation and landing page (GitHub Pages)
-├── src/                # Templates, pipelines and reference scripts
-├── assets/             # Diagrams, palettes and presentation materials
-├── README.md           # This file
-└── LICENSE             # MIT License
-```
-
-*(In evolution — v2.0 expected Q3/2026)*
-
----
-
-## Omnichannel Presence
-
-The Hubstry ecosystem distributes its digital assets across multiple platforms and infrastructures. Resilience, redundancy and diversification by niche.
-
-| Platform | URL | Status |
-|---|---|---|
-| **GitLab Pages** (primary instance) | [hubstry-group.gitlab.io/fullstack-advocate](https://hubstry-group.gitlab.io/fullstack-advocate) | Active |
-| **GitHub Pages** (geo instance) | [guilherme-machado-ceo.github.io/fullstack-advocate](https://guilherme-machado-ceo.github.io/fullstack-advocate) | Active |
-| **AWS S3** (legacy archive) | `s3://fullstack-advocate-landing` | Legacy |
-| **Bitbucket** | In configuration | Pending |
+This GitHub repository is the source of truth. Every change merged into `main` is published to AWS ([fullstack-advocate.hubstry.dev](https://fullstack-advocate.hubstry.dev/)), mirrored to [Bitbucket](https://bitbucket.org/guilherme-machado-ceo/fullstack-advocate) and served from `docs/` by GitHub Pages and [Render](https://fullstack-advocate.onrender.com/).
 
 ---
 
