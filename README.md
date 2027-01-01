@@ -176,6 +176,7 @@ Este repositório no GitHub é a fonte da verdade. Cada mudança que entra na `m
 | **AWS** (S3 e CloudFront) | [fullstack-advocate.hubstry.dev](https://fullstack-advocate.hubstry.dev/) | `publicar.yml` |
 | **Bitbucket** (Atlassian) | [guilherme-machado-ceo/fullstack-advocate](https://bitbucket.org/guilherme-machado-ceo/fullstack-advocate) | `publicar.yml` |
 | **GitHub Pages** | [guilherme-machado-ceo.github.io/fullstack-advocate](https://guilherme-machado-ceo.github.io/fullstack-advocate/) | GitHub Pages, pasta `docs/` |
+| **Render** | [fullstack-advocate.onrender.com](https://fullstack-advocate.onrender.com/) | Render, pasta `docs/`, a cada commit na `main` |
 
 Edite sempre aqui. Um commit feito direto no Bitbucket interrompe o espelho, para que nada seja sobrescrito.
 
@@ -362,7 +363,7 @@ Three engagement levels. Pricing in definition (BRL/EUR, on request).
 
 ## One Source, Several Destinations
 
-This GitHub repository is the source of truth. Every change merged into `main` is published to AWS ([fullstack-advocate.hubstry.dev](https://fullstack-advocate.hubstry.dev/)), mirrored to [Bitbucket](https://bitbucket.org/guilherme-machado-ceo/fullstack-advocate) and served by GitHub Pages from `docs/`.
+This GitHub repository is the source of truth. Every change merged into `main` is published to AWS ([fullstack-advocate.hubstry.dev](https://fullstack-advocate.hubstry.dev/)), mirrored to [Bitbucket](https://bitbucket.org/guilherme-machado-ceo/fullstack-advocate) and served from `docs/` by GitHub Pages and [Render](https://fullstack-advocate.onrender.com/).
 
 ---
 
